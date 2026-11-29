@@ -12,6 +12,7 @@
 | M4 | handover_clearance | 业务硬约束与裁决理由 | `src/bakeryrelay/handover_clearance/rules.py` | `tests/test_handover_clearance.py` |
 | M5 | box_yield | 业务价值重排和结果摘要 | `src/bakeryrelay/box_yield/scoring.py` | `tests/test_box_yield.py` |
 | M6 | donation_account | 批内守恒、基线对比与结果复核 | `src/bakeryrelay/donation_account/metrics.py` | `tests/test_donation_account.py` |
+| M7 | batch_allocation | 同时点整组批单的可同时执行分配 | `src/bakeryrelay/batch_allocation/planner.py` | `tests/test_batch_allocation.py` |
 
 ## 风险与验证
 
@@ -24,3 +25,6 @@
 | TRAP-50 | 把关键词与业务原始得分直接相加 | `src/bakeryrelay/catchment_recall/matching.py` | `tests/test_catchment_recall.py::test_rank_fusion_is_scale_invariant` |
 | TRAP-43 | 无正例单据评估除零 | `src/bakeryrelay/donation_account/metrics.py` | `tests/test_donation_account.py::test_empty_truth_kept_as_separate_slice` |
 | TRAP-53 | 回放顺序改变单据得分 | `src/bakeryrelay/donation_account/metrics.py` | `tests/test_donation_account.py::test_batch_does_not_change_short_request` |
+| TRAP-61 | 多批单共用站点余量时超送 | `src/bakeryrelay/batch_allocation/planner.py` | `tests/test_batch_allocation.py::test_shared_capacity_never_exceeded` |
+| TRAP-64 | 只追大箱导致单站点批单落空 | `src/bakeryrelay/batch_allocation/planner.py` | `tests/test_batch_allocation.py::test_policy_tradeoff_is_exposed` |
+| TRAP-67 | 名录更新后沿用旧分配 | `src/bakeryrelay/batch_allocation/service.py` | `tests/test_batch_allocation.py::test_catalog_update_invalidates_allocation` |

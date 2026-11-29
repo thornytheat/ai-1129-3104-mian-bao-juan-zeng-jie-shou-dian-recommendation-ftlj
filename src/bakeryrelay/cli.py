@@ -6,6 +6,8 @@ import sys
 from .flow import run_search,replay,sample_case
 from .settings import TITLE,case_records,read_json,source_records
 from .surplus_descriptor.contracts import RequestError
+from .batch_allocation.service import group_allocate
+from .batch_allocation.planner import COVERAGE_FIRST, SERVINGS_FIRST
 
 
 def setup():
@@ -16,6 +18,11 @@ def setup():
     batch.add_argument('--cutoff',default=5,type=int)
     batch.add_argument('--ledger')
     batch.set_defaults(action=benchmark)
+    allocate=modes.add_parser('allocate',help='整组批单同时分配')
+    allocate.add_argument('plan')
+    allocate.add_argument('--policy',choices=[COVERAGE_FIRST,SERVINGS_FIRST],default=COVERAGE_FIRST)
+    allocate.add_argument('--ledger')
+    allocate.set_defaults(action=allocate_group)
     for name,action in [('search',preset),('inspect',external)]:
         search=modes.add_parser(name)
         if action is preset:
@@ -34,6 +41,10 @@ def forms(_):
 
 def benchmark(options):
     return replay(case_records(),source_records(options.ledger),cutoff=options.cutoff)
+
+
+def allocate_group(options):
+    return group_allocate(read_json(options.plan),source_records(options.ledger),policy=options.policy).as_receipt()
 
 
 def preset(options):

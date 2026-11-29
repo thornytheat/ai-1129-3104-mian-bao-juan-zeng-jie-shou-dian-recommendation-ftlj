@@ -18,6 +18,7 @@ docker compose exec -T app python -m bakeryrelay.cli search primary
 docker compose exec -T app python -m bakeryrelay.cli cases
 docker compose exec -T app python -m bakeryrelay.cli search exception
 docker compose exec -T app python -m bakeryrelay.cli evaluate --cutoff 5
+docker compose exec -T app python -m bakeryrelay.cli allocate sample_data/当批配送组合.json
 ```
 
 ## 输入和复核
@@ -25,6 +26,7 @@ docker compose exec -T app python -m bakeryrelay.cli evaluate --cutoff 5
 - 使用 `GET /api/v1/cases` 获取完整查询样例。将 `request` 对象发送到搜索接口，可修改业务条件进行复盘。
 - 若需使用新台账，将文件挂载到容器并执行 `python -m bakeryrelay.cli inspect 请求.json --ledger 台账.json`。
 - `results` 是放行且位于截位内的候选。`alternatives` 保留同一排序中的截位外项。`rejections` 带裁决理由和证据。
+- 多张同时点批单的整组分配用 `POST /api/v1/batch_allocation` 或 `allocate` 子命令；每批只送整箱、共用站点余量、兼顾送出份数与有去处批单数。
 - [字段及计算](docs/SPEC.md) · [模块与边界测试](docs/DEPTH.md)
 
 | 业务模块 | 查询入口 |
@@ -35,3 +37,4 @@ docker compose exec -T app python -m bakeryrelay.cli evaluate --cutoff 5
 | `handover_clearance` | `/api/v1/handover_clearance` |
 | `box_yield` | `/api/v1/box_yield` |
 | `donation_account` | `/api/v1/donation_account` |
+| `batch_allocation` | `/api/v1/batch_allocation` |

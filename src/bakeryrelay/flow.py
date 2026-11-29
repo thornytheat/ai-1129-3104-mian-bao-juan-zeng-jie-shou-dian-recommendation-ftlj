@@ -6,6 +6,7 @@ from .catchment_recall.service import retrieve
 from .handover_clearance.service import assess,review_matrix
 from .box_yield.service import select,shortlist_tradeoffs,text_baseline
 from .donation_account.service import trace,evaluate_results
+from .batch_allocation.service import group_allocate
 from .settings import case_records,source_records
 
 
@@ -60,6 +61,10 @@ def replay(documents,events,cutoff=5):
         archive[doc['key']]=run_search(tryout,events).receipt()
     comparison=evaluate_results(archive,documents,cutoff)
     return comparison|dict(cutoff=cutoff,funnel_by_case={key:answer['audit']['counts'] for key,answer in archive.items()})
+
+
+def run_group(documents,history=None,policy=None,node_budget=None):
+    return group_allocate(documents,history,policy,node_budget)
 
 
 def sample_case(key):

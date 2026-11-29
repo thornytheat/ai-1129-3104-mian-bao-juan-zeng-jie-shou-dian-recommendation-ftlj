@@ -9,6 +9,9 @@ from .settings import TITLE, ROLE, FORM, SCENARIO, case_records, source_records
 from .surplus_descriptor.contracts import RequestError
 from .surplus_descriptor.service import FIELD_RULES,describe_request,parse
 from .receiver_register.service import snapshot,snapshot_receipt
+from .batch_allocation.service import group_allocate
+from .batch_allocation.contracts import GroupError
+from .batch_allocation.planner import COVERAGE_FIRST, SERVINGS_FIRST
 
 app=FastAPI(title=TITLE,summary=SCENARIO,redoc_url=None)
 router=APIRouter(prefix='/api/v1')
@@ -21,6 +24,13 @@ def invalid(request,error):
 
 
 app.add_exception_handler(RequestError,invalid)
+
+
+def group_invalid(request,error):
+    return JSONResponse({'code':'GROUP_INVALID','reason':str(error)},422)
+
+
+app.add_exception_handler(GroupError,group_invalid)
 
 
 @app.get('/healthz')
@@ -68,6 +78,14 @@ def evidence(key:str,stage:Stage=Stage.AUDIT):
     except KeyError:
         raise HTTPException(404,'未找到该业务样例') from None
     return resolve(registered['request'],stage)
+
+
+@router.post('/batch_allocation')
+def allocate_group(document:Payload):
+    policy=document.get('policy')
+    if policy is not None and policy not in (COVERAGE_FIRST,SERVINGS_FIRST):
+        raise GroupError('未知整组分配策略')
+    return group_allocate(document,source_records()).as_receipt()
 
 
 @router.get('/evaluate')

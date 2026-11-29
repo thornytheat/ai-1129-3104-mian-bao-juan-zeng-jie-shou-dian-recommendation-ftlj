@@ -1,0 +1,36 @@
+[
+  {
+    "key": "primary",
+    "label": "当日余量转捐",
+    "request": {
+      "text": "餐包 无坚果 社区",
+      "as_of": "2026-11-29T11:00:00+08:00",
+      "top_k": 5,
+      "criteria": {
+        "goods": ["餐包"],
+        "allergens": ["麸质"],
+        "ready": 860,
+        "expiry": 1200,
+        "boxes": 12,
+        "units": 8
+      }
+    }
+  },
+  {
+    "key": "secondary",
+    "label": "含芝麻小批单",
+    "request": {
+      "text": "餐包 芝麻",
+      "as_of": "2026-11-29T11:00:00+08:00",
+      "top_k": 5,
+      "criteria": {
+        "goods": ["餐包"],
+        "allergens": ["麸质", "芝麻"],
+        "ready": 960,
+        "expiry": 1200,
+        "boxes": 5,
+        "units": 6
+      }
+    }
+  }
+]
